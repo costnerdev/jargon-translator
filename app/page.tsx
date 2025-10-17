@@ -16,7 +16,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false)
   const [selectedVibe, setSelectedVibe] = useState("corporate-to-casual")
   const [selectedDocType, setSelectedDocType] = useState("none")
-  const [selectedLanguage, setSelectedLanguage] = useState("english(UK)")
+  const [targetLanguage, setTargetLanguage] = useState("en")
   const [toneValue, setToneValue] = useState(50)
   const [history, setHistory] = useState<
     Array<{
@@ -55,7 +55,7 @@ export default function Home() {
 
     const tone = toneValue < 33 ? "Formal" : toneValue < 66 ? "Balanced" : "Casual"
     // Mock translation logic
-    const prompt = `Translate the given input text ${inputText} into a new version that reflects from ${selectedVibe} vibe and in a ${tone} tone. The translated output should be suitable for use in the context of the specified document type ${selectedDocType}.`
+    const prompt = `Convert the given input text ${inputText} into a new version that is translated to ${targetLanguage} language code that reflects from ${selectedVibe} vibe and in a ${tone} tone. The translated output should be suitable for use in the context of the specified document type ${selectedDocType}.`
     console.log(prompt)
 
     const mockOutput = await translateTextWithAgent(prompt)
@@ -121,6 +121,8 @@ export default function Home() {
             setSelectedDocType={setSelectedDocType}
             toneValue={toneValue}
             setToneValue={setToneValue}
+            targetLanguage={targetLanguage}
+            setTargetLanguage={setTargetLanguage}
             onTranslate={handleTranslate}
             onClear={handleClear}
             isLoading={isLoading}

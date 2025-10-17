@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider"
 import { Card } from "@/components/ui/card"
 import { Sparkles, Trash2 } from "lucide-react"
+import { LanguageDropdown } from "./language-dropdown"
 
 interface TranslatorPanelProps {
   inputText: string
@@ -16,7 +17,9 @@ interface TranslatorPanelProps {
   selectedDocType: string
   setSelectedDocType: (type: string) => void
   toneValue: number
-  setToneValue: (value: number) => void
+  setToneValue: (value: number) => void,
+  targetLanguage: string,
+  setTargetLanguage: (value: string) => void,
   onTranslate: () => void
   onClear: () => void
   isLoading: boolean
@@ -59,6 +62,8 @@ export function TranslatorPanel({
   setSelectedDocType,
   toneValue,
   setToneValue,
+  targetLanguage,
+  setTargetLanguage,
   onTranslate,
   onClear,
   isLoading,
@@ -99,6 +104,17 @@ export function TranslatorPanel({
             </Button>
           ))}
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="vibe-select" className="text-base font-medium">
+          Translate into language
+        </Label>
+        <LanguageDropdown
+          value={targetLanguage}
+          onValueChange={setTargetLanguage}
+          placeholder="Select target language"
+        />
       </div>
 
       <div className="space-y-2">
